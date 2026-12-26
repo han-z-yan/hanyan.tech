@@ -9,6 +9,7 @@
   //      many faint stars, some bright ones that glow and twinkle, and now and
   //      then a shooting star. ----
   var sky = null, skyBack = null, skyFaint = [], skyBright = [], skyRun = 0, skyLast = 0, shoot = null, nextShoot = 0;
+  var skyPainted = "", skyStill = false;
   function skyRandom(seed) {                 // the same sky on every page and every visit
     return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   }
@@ -19,10 +20,20 @@
     for (i = 0; i < 150; i++) skyBright.push({ x: rnd(), y: rnd(), r: 0.9 + rnd() * 0.9, a: 0.5 + rnd() * 0.32,
       s: 0.5 + rnd() * 1.6, p: rnd() * 6.28, c: color(), cross: rnd() > 0.82 });
   }
-  function paintBack() {                     // the part that never moves, drawn once per window size
-    var ratio = Math.min(window.devicePixelRatio || 1, 2), w = window.innerWidth, h = window.innerHeight, i;
+  // The sky's size comes from its own box on the page, which the stylesheet
+  // makes as tall as the window ever gets. On a phone the window's height
+  // changes all the time as the address bar slides in and out, and following
+  // that meant redrawing (and using up memory) on every scroll.
+  function skyBox() {
+    var r = sky.getBoundingClientRect();
+    return [Math.round(r.width) || window.innerWidth, Math.round(r.height) || window.innerHeight];
+  }
+  function paintBack(w, h, ratio) {          // the part that never moves, drawn once per window size
+    var i;
     sky.width = Math.round(w * ratio); sky.height = Math.round(h * ratio);
-    skyBack = document.createElement("canvas");
+    // One spare canvas, made once and reused. Making a new one for every size
+    // change could use up a phone's memory and crash the page.
+    if (!skyBack) skyBack = document.createElement("canvas");
     skyBack.width = sky.width; skyBack.height = sky.height;
     var c = skyBack.getContext("2d");
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -60,8 +71,11 @@
   }
   function drawSky(time) {
     if (!sky || sky.hidden) return;
-    var ratio = Math.min(window.devicePixelRatio || 1, 2), w = window.innerWidth, h = window.innerHeight, i;
-    if (!skyBack || sky.width !== Math.round(w * ratio) || sky.height !== Math.round(h * ratio)) paintBack();
+    var ratio = Math.min(window.devicePixelRatio || 1, 2), box = skyBox(), w = box[0], h = box[1], i;
+    var key = w + "x" + h + "@" + ratio, fresh = key !== skyPainted;
+    if (skyStill && !fresh) return;           // a still sky is drawn once per size
+    if (fresh) { paintBack(w, h, ratio); skyPainted = key; }
+    if (skyStill) time = 0;
     var c = sky.getContext("2d");
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(skyBack, 0, 0);
@@ -80,7 +94,9 @@
         c.beginPath(); c.moveTo(x - len, y); c.lineTo(x + len, y); c.moveTo(x, y - len); c.lineTo(x, y + len); c.stroke();
       }
     }
-    if (shoot) {                              // a shooting star: a short bright streak with a fading tail
+    if (skyStill) {                           // nothing moves, so give the spare canvas's memory back
+      skyBack.width = skyBack.height = 0;
+    } else if (shoot) {                       // a shooting star: a short bright streak with a fading tail
       var k = (time - shoot.t0) / 900;
       if (k >= 1) shoot = null;
       else {
@@ -106,14 +122,18 @@
       sky.className = "sky"; sky.setAttribute("aria-hidden", "true");
       document.body.insertBefore(sky, document.body.firstChild);
       makeStars();
-      window.addEventListener("resize", function () { skyBack = null; drawSky(performance.now()); });
+      // On phones and tablets, and for anyone who asked their device for less
+      // motion, the sky is a still picture: no twinkling, nothing running.
+      skyStill = !!(window.matchMedia && (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                                          window.matchMedia("(pointer: coarse)").matches));
+      window.addEventListener("resize", function () { drawSky(performance.now()); });
     }
     if (!sky) return;
     sky.hidden = !on;
     if (!on) return;
+    skyPainted = "";                           // draw it fresh each time it is switched on
     drawSky(0);
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still && !skyRun) skyRun = requestAnimationFrame(skyLoop);
+    if (!skyStill && !skyRun) skyRun = requestAnimationFrame(skyLoop);
   }
 
   function paintMode() {

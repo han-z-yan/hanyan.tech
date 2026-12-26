@@ -813,7 +813,9 @@ table.data tr.pick th, table.data tr.pick td { font-weight: 700; }
 .shot img { object-position: center 22%; }
 
 /* ---------- Dec 26: night sky behind the page in dark mode ---------- */
-.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* The sky is as tall as the window ever gets (lvh), so a phone's address bar
+   sliding in and out doesn't change its size. */
+.sky { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 .sky[hidden] { display: none; }
 :root.dark { background: #05070b; }
 :root.dark body { background: transparent; }
