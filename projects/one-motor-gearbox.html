@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- GENERATED FILE. To change it, edit tools/content.py and run: python3 tools/build.py -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Way Bearing Gearbox | Han Yan</title>
+  <meta name="description" content="Our robot had one motor left for two jobs: pulling balls in off the floor and carrying them up to the shooter. I designed a gearbox where the motor&#x27;s direction picks the job, using 3 one-way bearings." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="One-Way Bearing Gearbox | Han Yan" />
+  <meta property="og:description" content="Our robot had one motor left for two jobs: pulling balls in off the floor and carrying them up to the shooter. I designed a gearbox where the motor&#x27;s direction picks the job, using 3 one-way bearings." />
+  <meta property="og:url" content="https://hanyan.tech/projects/one-motor-gearbox" />
+  <link rel="canonical" href="https://hanyan.tech/projects/one-motor-gearbox" />
+  <meta property="og:image" content="https://hanyan.tech/assets/images/gearbox/cad-isometric.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css?v=68921902" />
+  <script>try{if(localStorage.getItem("dark-mode")==="1"){document.documentElement.classList.add("dark")}}catch(e){}</script>
+  
+</head>
+<body class="page">
+  <main class="wrap">
+    <nav class="crumb" aria-label="Site">
+      <a class="back" href="../">&larr; Han Yan</a>
+      <span class="top-links">
+        <a href="../#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/han-yan-559615234/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/han-z-yan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/Han-Yan-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </span>
+    </nav>
+    <header class="phead">
+      <h1>One-Way Bearing Gearbox</h1>
+      <p class="lede">Our robot had one motor left for two jobs: pulling balls in off the floor and carrying them up to the shooter. I designed a gearbox where the motor's direction picks the job, using 3 one-way bearings.</p>
+      <dl class="meta"><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Status</dt><dd>Designed, not built yet</dd></div><div><dt>Team</dt><dd>FTC 15534 VERTEX</dd></div><div><dt>Season</dt><dd>BIOBUZZ, 2026-27</dd></div><div><dt>Tools</dt><dd>Onshape, 3D printing</dd></div></dl>
+    </header>
+    <ul class="stats"><li><b>1</b><span>motor doing two jobs</span></li><li><b>3</b><span>one-way bearings</span></li><li><b>0</b><span>servos, shifters, or sensors</span></li><li><b>2,000</b><span>calculated intake RPM (no load), within 2% in both modes</span></li></ul>
+    <section class="mech-block" aria-label="3D model">
+      <div class="mech" data-mech="hero">
+        <div class="mech-bar" hidden>
+          <span class="pills" role="group" aria-label="Motor direction">
+            <button type="button" class="pill" data-mode="collect" aria-pressed="true">Collect (motor reverse)</button>
+            <button type="button" class="pill" data-mode="feed" aria-pressed="false">Feed (motor forward)</button>
+          </span>
+          <span class="pills" role="group" aria-label="View">
+            <button type="button" class="pill" data-view="all" aria-pressed="true">Whole mechanism</button>
+            <button type="button" class="pill" data-view="box" aria-pressed="false">Gearbox close-up</button>
+          </span>
+          <button type="button" class="pill" data-act="pause">Pause</button>
+        </div>
+        <div class="mech-stage mech-stage-3d" data-kind="gearbox" data-model="../assets/models/gearbox/gearbox" data-v="6093eb1d">
+          <img src="../assets/images/gearbox/still-gearbox.png" alt="The gearbox, the transfer rollers and the intake between the robot's side plates while collecting, with four balls stacked inside." />
+        </div>
+        <ul class="mech-live chips" hidden>
+          <li>Motor <span data-out="motor"></span></li>
+          <li>Gear B <span data-out="b"></span></li>
+          <li>Pulley A <span data-out="a"></span></li>
+          <li>Pulley C <span data-out="c"></span></li>
+          <li>Intake <span data-out="intake"></span></li>
+          <li>Transfer <span data-out="transfer"></span></li>
+        </ul>
+        <p class="mech-cap">The robot's CAD, showing only the side plates, the gearbox, and the intake and transfer. Gear B, Pulley A, and Pulley C each ride on a one-way bearing, and turn green when that bearing is locked and driving. Slowed about 84 times. Speeds are calculated, with no load. Drag to turn it.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="label">The problem</h2>
+      <div class="content prose">
+        <p>A FIRST Tech Challenge (FTC) robot may use 8 motors. After the drivetrain, the shooter, and the turret, ours had one left, and 2 mechanisms still needed it.</p>
+        <ul class="dots"><li>The intake pulls balls in off the floor.</li><li>The transfer carries them up to the shooter.</li></ul>
+        <p>While we collect, the intake has to run and the transfer has to stay out of the way, so balls can stack up inside. When we shoot, both have to run.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="label">The idea</h2>
+      <div class="content prose">
+        <p>A single motor can only change one thing: which way it spins. So I made that the switch.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Motor</th><th scope="col">Intake</th><th scope="col">Transfer</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Reverse</td><td>pulls in</td><td>free</td><td>Balls stack up inside</td></tr><tr><td>Forward</td><td>pulls in</td><td>runs</td><td>Balls feed to the shooter</td></tr></tbody></table></div>
+        <p>The motor reaches the intake shaft two ways, through a pair of gears and through a belt, and each ends in a one-way bearing. Gears reverse the direction and a belt keeps it, so whichever way the motor turns, one of the two drives the intake the same way. The transfer has only a belt, so it runs in one direction and spins free in the other. There's no servo, shifter, or sensor.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="label">Details</h2>
+      <div class="content prose">
+        <ul class="dots"><li>The gears (2.00 to 1) and the belt (2.04 to 1) are matched, so the intake holds its speed within 2% whichever way the motor turns.</li><li>All 3 belts are stock lengths. I placed the shafts to suit belts I could buy.</li><li>One motor doing two jobs frees a motor for the turret.</li></ul>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="label">Status</h2>
+      <div class="content prose">
+        <p>It's designed and the parts are ordered. Next is building it and testing both modes before our first competition on January 9, 2027. It goes in our <a class="inline-link" href="ftc-2026-27.html">BIOBUZZ robot</a>.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2 class="label">Media</h2>
+      <div class="content">
+        <div class="gallery four">
+        <a class="shot" href="../assets/images/gearbox/cad-isometric.jpg" data-cap="The gearbox in the robot. Everything else is shown translucent." data-l="972"><img src="../assets/thumbs/images/gearbox/cad-isometric.jpg" alt="The gearbox in the robot. Everything else is shown translucent." loading="lazy" /><span class="cap">The gearbox in the robot. Everything else is shown translucent.</span></a>
+        <a class="shot" href="../assets/images/gearbox/cad-side.jpg" data-cap="Side view. The long belt runs from the gearbox to the first intake roller." data-l="972"><img src="../assets/thumbs/images/gearbox/cad-side.jpg" alt="Side view. The long belt runs from the gearbox to the first intake roller." loading="lazy" /><span class="cap">Side view. The long belt runs from the gearbox to the first intake roller.</span></a>
+        <a class="shot" href="../assets/images/gearbox/cad-back.jpg" data-cap="From the back: the motor, the plate, then the gears and pulleys." data-l="830"><img src="../assets/thumbs/images/gearbox/cad-back.jpg" alt="From the back: the motor, the plate, then the gears and pulleys." loading="lazy" /><span class="cap">From the back: the motor, the plate, then the gears and pulleys.</span></a>
+        <a class="shot" href="../assets/images/gearbox/sketch-final.jpg" data-cap="The final belt sketch. Every dimension is set by a stock belt." data-l="1554"><img src="../assets/thumbs/images/gearbox/sketch-final.jpg" alt="The final belt sketch. Every dimension is set by a stock belt." loading="lazy" /><span class="cap">The final belt sketch. Every dimension is set by a stock belt.</span></a>
+        </div>
+      </div>
+    </section>
+    <nav class="pager" aria-label="More projects">
+      <a href="service.html">&larr;&nbsp;Service &amp; Teaching</a>
+      <a href="../#projects-heading">All projects</a>
+      <a href="ftc-2026-27.html">BIOBUZZ <span class="nowrap">Robot&nbsp;&rarr;</span></a>
+    </nav>
+    <footer class="footer">
+      <p>&copy; 2026 Han Yan</p>
+      <button type="button" class="mode-toggle" aria-pressed="false">Dark mode</button>
+    </footer>
+  </main>
+  <script src="../js/site.js?v=88e5e49b"></script>
+  <script src="../js/gearbox-data.js?v=be5a4b59"></script>
+  <script src="../js/gearbox3d.js?v=239586d8"></script>
+  <script src="../js/gearbox.js?v=cf052b88"></script>
+</body>
+</html>
